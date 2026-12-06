@@ -1,6 +1,6 @@
 ---
 title: Installation
-description: Install the Sajya JSON-RPC server for Laravel
+description: Install the Sajya JSON-RPC server for Laravel with Composer.
 extends: _layouts.documentation
 section: content
 ---
@@ -22,8 +22,8 @@ $ cd my-application
 $ composer require "sajya/server:^8.1"
 ```
 
-Upgrading from server 7.x? Follow the [upgrade guide](/docs/upgrade).
-
 ## What to do next?
 
 Now you can try the step-by-step example of working with the package on the [“Quick Start” page](/docs/quickstart).
+
+If you already use Sajya 7.x, follow the [8.0 upgrade guide](/docs/upgrade/).

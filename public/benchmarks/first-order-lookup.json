@@ -1,0 +1,44 @@
+{
+  "scenario": "Look up order 731 from a shell. Each workflow sends one API request.",
+  "tokenizer": {
+    "model": "gpt-4.1",
+    "encoding": "o200k_base"
+  },
+  "counting": "Tokenize each command and its stdout separately. Commands count as written tokens. Stdout counts as read tokens.",
+  "json_rpc": {
+    "setup": "The endpoint and curl were available at the start.",
+    "shell_steps": [
+      {
+        "command": "curl -fsS http://127.0.0.1:8765/api/rpc \\\n  --json '{\"jsonrpc\":\"2.0\",\"method\":\"order@getStatus\",\"params\":{\"order_id\":731},\"id\":\"1\"}'",
+        "stdout": "{\"id\":\"1\",\"result\":{\"order_id\":731,\"status\":\"held\",\"reason\":\"Out of stock\"},\"jsonrpc\":\"2.0\"}"
+      }
+    ],
+    "tokens": {
+      "read": 30,
+      "written": 49,
+      "total": 79
+    }
+  },
+  "grpc": {
+    "setup": "The endpoint, orders.proto, and Python gRPC tools were available. The client was generated during the lookup. Reflection was disabled and grpcurl was absent.",
+    "shell_steps": [
+      {
+        "command": "cat orders.proto",
+        "stdout": "syntax = \"proto3\";\n\npackage examples;\n\nservice Orders {\n  rpc GetStatus (OrderRequest) returns (OrderStatus);\n}\n\nmessage OrderRequest {\n  int32 order_id = 1;\n}\n\nmessage OrderStatus {\n  int32 order_id = 1;\n  string status = 2;\n  string reason = 3;\n}\n"
+      },
+      {
+        "command": "python -m grpc_tools.protoc -I. \\\n  --python_out=. --grpc_python_out=. orders.proto",
+        "stdout": ""
+      },
+      {
+        "command": "python - <<'PY'\nimport grpc\nfrom google.protobuf.json_format import MessageToJson\nfrom orders_pb2 import OrderRequest\nfrom orders_pb2_grpc import OrdersStub\n\nwith grpc.insecure_channel(\"127.0.0.1:50051\") as channel:\n    reply = OrdersStub(channel).GetStatus(OrderRequest(order_id=731), timeout=3)\n    print(MessageToJson(reply, preserving_proto_field_name=True, indent=None))\nPY",
+        "stdout": "{\"order_id\": 731, \"status\": \"held\", \"reason\": \"Out of stock\"}\n"
+      }
+    ],
+    "tokens": {
+      "read": 89,
+      "written": 120,
+      "total": 209
+    }
+  }
+}

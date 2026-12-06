@@ -36,21 +36,15 @@ class Docs
 
         $variables = Yaml::parse($variables);
 
+        $currentPath = $this->path === '/index.md' ? '/docs' : '/docs'.Str::beforeLast($this->path, '.md');
+
         $all = collect()->merge($variables)->merge([
             'content' => Str::of($page)->after('---')->after('---')->markdown(
                 extensions: [new HighlightExtension()]
             ),
-            'edit'    => $this->editLinkGitHub(),
+            'currentPath' => $currentPath,
         ]);
 
         return view($view, $all);
-    }
-
-    /**
-     * @return string
-     */
-    protected function editLinkGitHub()
-    {
-        return "https://github.com/sajya/sajya.github.io/edit/master/docs$this->path";
     }
 }

@@ -1,0 +1,45 @@
+{
+  "scenario": "Record a page view with and without a JSON-RPC request ID, using the same Sajya procedure.",
+  "timer": "Elapsed time from opening the local FastCGI Unix socket to receipt of the FastCGI END_REQUEST record.",
+  "setup": "PHP-FPM 8.5.11, one static worker, Laravel production environment. The procedure waits 120 ms and appends the requested path to a local file.",
+  "request_with_result": {
+    "command": "analytics@recordPageView with an id",
+    "http_result": "HTTP 200 with a JSON-RPC result",
+    "samples_ms": [
+      145.354,
+      129.771,
+      129.374,
+      130.11,
+      129.485,
+      131.863,
+      135.887,
+      131.346,
+      128.6,
+      129.394,
+      130.731,
+      129.321
+    ],
+    "median_ms": 129.941
+  },
+  "notification": {
+    "command": "analytics@recordPageView without an id",
+    "http_result": "HTTP 200 with an empty JSON object",
+    "samples_ms": [
+      10.695,
+      7.578,
+      7.262,
+      11.329,
+      8.977,
+      8.368,
+      9.926,
+      7.171,
+      6.962,
+      7.675,
+      8.028,
+      9.697
+    ],
+    "median_ms": 8.198
+  },
+  "schedule": "Three warm-up pairs followed by twelve measured pairs, alternating a call with a result and a notification.",
+  "checks": "All 30 requests completed the same write and returned the expected HTTP status and body. Notifications returned before their write. Calls with an id waited until the write completed."
+}

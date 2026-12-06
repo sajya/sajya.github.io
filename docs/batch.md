@@ -1,12 +1,12 @@
 ---
 title: Batch Requests
-description: Batch processing allows you to optimize your application by combining multiple requests into a single JSON object.
+description: Send multiple JSON-RPC calls in one HTTP request by grouping them in a JSON array.
 extends: _layouts.documentation
 section: content
 ---
 
 
-Batch processing allows you to send multiple requests as a single JSON object, which can be more efficient and improve the performance of your application.
+Send multiple JSON-RPC calls in one HTTP request by grouping them in a JSON array.
 
 To illustrate the difference with the REST approach, consider the following scenario: you are using a messaging app and are communicating with your friends when the bus you are riding on enters a tunnel and your internet connection drops. In the REST approach, each message would be sent individually as soon as the connection is reestablished, leading to two separate requests. With batch processing, you can instead send both messages in a single request as shown below:
 
@@ -69,4 +69,6 @@ The execution result should be as follows:
 ]
 ```
 
-In conclusion, batch processing allows you to send multiple requests in a single JSON object, improving the efficiency and performance of your application.
+## Set the batch size limit
+
+Set `max_batch_size` to `100` in `config/sajya.php` to accept up to 100 calls in one batch. Sajya rejects batches that exceed the configured limit.

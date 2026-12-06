@@ -6,33 +6,32 @@ return [
     'name' => 'JSON-RPC API Server for Laravel',
     'description' => 'Easy implementation of the JSON-RPC 2.0 server for the Laravel framework.',
 
-    // navigation menu
     'navigation' => [
-        'Prologue' => [
-                'Home' => '/',
-                'Introduction' => '/docs',
-                'Specification' => '/docs/specification',
+        'Handbook' => [
+            'Introduction' => '/docs',
+            'Installation' => '/docs/installation',
+            'Quick Start' => '/docs/quickstart',
+            'API conventions' => '/docs/conventions',
         ],
-        'Getting Started' => [
-                //'Installation'   => '/docs/installation',
-                'Quick Start'    => '/docs/quickstart',
-                'Notifications'  => '/docs/notifications',
-                'Batch'          => '/docs/batch',
+        'Protocol reference' => [
+            'Specification' => '/docs/specification',
+            'Batch requests' => '/docs/batch',
+            'Notifications' => '/docs/notifications',
+            'Error handling' => '/docs/errors',
         ],
         'Application' => [
-                'Authentication'      => '/docs/authentication',
-                'Validation and Data' => '/docs/requests',
-                'Error Handling'      => '/docs/errors',
-                'Binding'             => '/docs/binding',
-                'Testing'             => '/docs/testing',
-                'Proxy'               => '/docs/proxy',
-                'Security'            => '/docs/security',
-                'Compression'         => '/docs/compression',
+            'Authentication' => '/docs/authentication',
+            'Validation and data' => '/docs/requests',
+            'Model binding' => '/docs/binding',
+            'Testing' => '/docs/testing',
+            'Security' => '/docs/security',
+            'Compression' => '/docs/compression',
         ],
-        'Other Usage'     => [
-                'Basic Application'   => '/docs/basic-application',
-                'Docs Generator'      => '/docs/api-docs-generator',
-                'HTTP Client'         => '/docs/client',
+        'Integrations' => [
+            'HTTP client' => '/docs/client',
+            'Proxy' => '/docs/proxy',
+            'Basic application' => '/docs/basic-application',
+            'Docs generator' => '/docs/api-docs-generator',
         ],
     ],
 

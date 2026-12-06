@@ -74,8 +74,9 @@ The request ID defaults to `1`. Pass a custom ID as the third argument:
 $this->rpc('math@subtract', [
     'minuend' => 42,
     'subtrahend' => 23
-], id: 'subtract-1')
+], id: '2')
     ->assertOk()
+    ->assertJsonPath('id', '2')
     ->assertJsonPath('result.outcome', 19);
 ```
 

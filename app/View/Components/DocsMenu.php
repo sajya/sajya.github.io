@@ -2,18 +2,19 @@
 
 namespace App\View\Components;
 
-use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Config\Repository;
 use Illuminate\View\Component;
 
 class DocsMenu extends Component
 {
+    protected array $menu;
+
     /**
      * Create a new component instance.
      *
      * @return void
      */
-    public function __construct(Repository $config, string $section = 'site.navigation')
+    public function __construct(Repository $config, public string $currentPath, string $section = 'site.navigation')
     {
         $this->menu = $config->get($section);
     }

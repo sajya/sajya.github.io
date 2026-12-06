@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::view('/', 'welcome')->name('welcome');
+Route::view('/compare', 'compare')->name('compare');
 
 Route::get('/docs/{page?}', function (string $page = 'index') {
     return (new App\Docs($page))->view('docs');
