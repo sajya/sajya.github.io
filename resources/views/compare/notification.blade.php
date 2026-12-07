@@ -1,14 +1,15 @@
 <section class="compare-section" id="compare-notification" aria-labelledby="compare-notification-title">
-    <div class="compare-measure">
-        <h2 id="compare-notification-title">Send and move on</h2>
-        <p class="compare-factor"><strong>≈16×</strong> faster HTTP acknowledgement before the write in this local test</p>
-        <p class="compare-takeaway">
-            Send a notification when the client needs no result. The page-view notification got an HTTP reply
-            in 8.2&nbsp;ms. Waiting for the same write took 130&nbsp;ms.
-        </p>
-    </div>
+    <h2 id="compare-notification-title">Send and move on</h2>
+    <p class="compare-factor"><strong>≈16×</strong> less time waiting for the reply</p>
+    <p class="compare-evidence">
+        <strong>8.2&nbsp;ms</strong> notification · <strong>130&nbsp;ms</strong> call with result
+        <small>Local FastCGI socket · same 120 ms delay before writing</small>
+    </p>
+    <p class="compare-takeaway">
+        Send a page view to analytics. Sajya can send the HTTP response before it records the event.
+    </p>
     <p class="compare-note">
-        Local PHP-FPM test over a Unix socket. Median of 12 runs per case with the same simulated 120 ms write.
+        Median of 12 runs per case.
         <a href="/docs/notifications">See notifications</a> ·
         <a href="/benchmarks/notification-acknowledgement.json" rel="nofollow" download>Download the measurements</a>.
     </p>

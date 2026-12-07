@@ -1,54 +1,56 @@
-<section class="compare-section" id="compare-request" aria-labelledby="compare-request-title">
+<section class="wrap hero-demo compare-wrap compare-example terminal-pane" id="compare-request"
+    aria-labelledby="compare-request-title">
     <h2 id="compare-request-title">One order, two calls</h2>
 
-    <table class="compare-arguments" aria-label="Where the action and arguments go">
-        <thead>
-            <tr>
-                <th scope="col" id="compare-rest-column">REST</th>
-                <th scope="col" id="compare-jsonrpc-column">
-                    JSON-RPC
+    <table class="compare-arguments" role="table" aria-label="Where the action and arguments go">
+        <thead role="rowgroup">
+            <tr role="row">
+                <th scope="col" role="columnheader" id="compare-rest-column">REST</th>
+                <th scope="col" role="columnheader" id="compare-jsonrpc-column">
+                    JSON-RPC fields
                     <small><code>POST /api/rpc</code></small>
                 </th>
             </tr>
         </thead>
-        <tbody>
-            <tr>
-                <th scope="rowgroup" colspan="2" id="compare-lookup">Look up the order</th>
+        <tbody role="rowgroup">
+            <tr role="row">
+                <th scope="rowgroup" role="rowheader" colspan="2" id="compare-lookup">Look up the order</th>
             </tr>
-            <tr>
-                <td headers="compare-lookup compare-rest-column">
-                    <code>GET <span>/orders/<mark>731</mark></span></code>
-                    <small>Order ID in the URL</small>
+            <tr role="row">
+                <td role="cell" headers="compare-lookup compare-rest-column">
+                    <span class="compare-protocol" aria-hidden="true">REST</span>
+                    <code>GET <span>/orders/<wbr><mark>731</mark></span></code>
+                    <small>ID in URL</small>
                 </td>
-                <td headers="compare-lookup compare-jsonrpc-column">
-                    <code>order@<wbr>getStatus</code>
-                    <small><code>params.order_id</code> <mark>731</mark></small>
+                <td role="cell" headers="compare-lookup compare-jsonrpc-column">
+                    <span class="compare-protocol" aria-hidden="true">JSON-RPC fields · POST /api/rpc</span>
+                    <code>method: <span>order@<wbr>getStatus</span></code>
+                    <small><code><strong>params.<wbr>order_id</strong>: <mark>731</mark></code></small>
                 </td>
             </tr>
         </tbody>
-        <tbody>
-            <tr>
-                <th scope="rowgroup" colspan="2" id="compare-scan">Record a label scan</th>
+        <tbody role="rowgroup">
+            <tr role="row">
+                <th scope="rowgroup" role="rowheader" colspan="2" id="compare-scan">Record a label scan</th>
             </tr>
-            <tr>
-                <td headers="compare-scan compare-rest-column">
+            <tr role="row">
+                <td role="cell" headers="compare-scan compare-rest-column">
+                    <span class="compare-protocol" aria-hidden="true">REST</span>
                     <code>POST <span>/scans</span></code>
-                    <small><code>{"order_id": <mark>731</mark>}</code></small>
+                    <small><code>{"order_id":<wbr><mark>731</mark>}</code></small>
+                    <small>ID in body</small>
                 </td>
-                <td headers="compare-scan compare-jsonrpc-column">
-                    <code>order@<wbr>recordScan</code>
-                    <small><code>params.order_id</code> <mark>731</mark></small>
+                <td role="cell" headers="compare-scan compare-jsonrpc-column">
+                    <span class="compare-protocol" aria-hidden="true">JSON-RPC fields · POST /api/rpc</span>
+                    <code>method: <span>order@<wbr>recordScan</span></code>
+                    <small><code><strong>params.<wbr>order_id</strong>: <mark>731</mark></code></small>
                 </td>
             </tr>
         </tbody>
     </table>
 
     <p class="compare-takeaway">
-        Both Sajya calls send <code>params.order_id</code> to <code>POST /api/rpc</code>.
-        Here, REST reads the ID from the URL for the lookup and from the body for the scan.
-    </p>
-    <p class="compare-note">
-        REST inputs can also come from headers. A teammate or AI agent copying a call can miss where an endpoint reads them.
-        <a href="/docs/quickstart">Quick Start for Laravel</a>.
+        Both JSON-RPC calls put <code>order_id</code> inside the <code>params</code> object. When inputs move between
+        URLs, headers, and bodies, people and AI can put them in the wrong place.
     </p>
 </section>
