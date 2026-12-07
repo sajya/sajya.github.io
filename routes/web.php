@@ -1,5 +1,6 @@
 <?php
 
+use App\Docs;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -16,6 +17,16 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'welcome')->name('welcome');
 Route::view('/compare', 'compare')->name('compare');
 
+Route::get('/llms.txt', function () {
+    return response()->view('llms', headers: ['Content-Type' => 'text/plain; charset=UTF-8']);
+});
+
+Route::get('/docs/{page}.md', function (string $page) {
+    $markdown = (new Docs($page))->markdown();
+
+    return response($markdown, headers: ['Content-Type' => 'text/markdown; charset=UTF-8']);
+})->where('page', '[a-z0-9-]+');
+
 Route::get('/docs/{page?}', function (string $page = 'index') {
-    return (new App\Docs($page))->view('docs');
+    return (new Docs($page))->view('docs');
 })->where('page', '(.*)');
