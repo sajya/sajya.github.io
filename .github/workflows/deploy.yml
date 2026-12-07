@@ -6,15 +6,15 @@ on:
       - master
 
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      PAGES_ARTIFACT_NAME: github-pages-${{ github.run_attempt }}
+    outputs:
+      artifact_name: ${{ env.PAGES_ARTIFACT_NAME }}
+      artifact_id: ${{ steps.upload.outputs.artifact_id }}
     steps:
       - name: Checkout 🛎️
         uses: actions/checkout@v4
@@ -44,10 +44,51 @@ jobs:
           php artisan export
 
       - name: Upload site
+        id: upload
         uses: actions/upload-pages-artifact@v5
         with:
+          name: ${{ env.PAGES_ARTIFACT_NAME }}
           path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Wait for the Pages artifact
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_NAME: ${{ needs.build.outputs.artifact_name }}
+          ARTIFACT_ID: ${{ needs.build.outputs.artifact_id }}
+        run: |
+          if [[ -z "$ARTIFACT_NAME" || -z "$ARTIFACT_ID" ]]; then
+            echo "::error::The build did not return a Pages artifact."
+            exit 1
+          fi
+
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME"
+          for attempt in {1..12}; do
+            if artifact_ids=$(gh api "$endpoint" --jq '.artifacts[] | select(.expired == false) | .id') &&
+              [[ "$artifact_ids" == "$ARTIFACT_ID" ]]; then
+              echo "Pages artifact $ARTIFACT_NAME ($ARTIFACT_ID) is available."
+              exit 0
+            fi
+            echo "Waiting for Pages artifact $ARTIFACT_NAME (check $attempt of 12)."
+            sleep 5
+          done
+
+          echo "::error::The uploaded Pages artifact $ARTIFACT_NAME ($ARTIFACT_ID) was not uniquely visible."
+          exit 1
 
       - name: Deploy 🚀
         id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
