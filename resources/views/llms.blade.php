@@ -1,32 +1,32 @@
 # Sajya
 
-> Sajya is the `sajya/server` Composer package for building JSON-RPC 2.0 APIs in Laravel.
+> Sajya (`sajya/server`) gives a Laravel app one JSON-RPC 2.0 endpoint for many named PHP operations.
 
-With the default separator, a method such as `calendar_day@isWeekend` combines the name in `#[Procedure(...)]` with a public PHP method name. Send named arguments as a JSON object in `params`. Omit `id` to send a notification.
+Register procedure classes with `Route::rpc()`. With the default `@` separator, a public `ping()` method on a class marked `#[Procedure('tennis')]` handles `tennis@ping`. Put named arguments in the `params` object. Use a string `id` for calls that expect a reply and omit it for notifications.
 
 ## Start here
 
-- [Quick Start]({{ url('/docs/quickstart.md') }}): Register a procedure with `Route::rpc()` and send the first HTTP request.
-- [Installation]({{ url('/docs/installation.md') }}): Check the supported PHP and Laravel versions and install the package with Composer.
-- [API conventions]({{ url('/docs/conventions.md') }}): Follow the naming, request, response, and test conventions for new methods.
+- [Quick Start]({{ url('/docs/quickstart.md') }}): Build the `tennis@ping` example and get `pong` back with `curl`.
+- [Installation]({{ url('/docs/installation.md') }}): Composer command and supported PHP and Laravel versions.
+- [API conventions]({{ url('/docs/conventions.md') }}): Naming and payload rules, with a complete procedure and tests. Start here when adding a method or changing a published call.
 
 ## Protocol reference
 
-- [JSON-RPC 2.0]({{ url('/docs/specification.md') }}): Look up the request and response format and standard error codes.
-- [Batch requests]({{ url('/docs/batch.md') }}): Group calls in one JSON array and configure the batch size limit.
-- [Notifications]({{ url('/docs/notifications.md') }}): Send a request that does not expect a JSON-RPC response.
-- [Error handling]({{ url('/docs/errors.md') }}): Return and customize JSON-RPC errors.
+- [JSON-RPC 2.0]({{ url('/docs/specification.md') }}): Request and response fields, including when to send `id` and how it matches a reply to a call.
+- [Batch requests]({{ url('/docs/batch.md') }}): Send several calls in one HTTP request, match replies by `id`, and set `max_batch_size`.
+- [Notifications]({{ url('/docs/notifications.md') }}): What to send when you only need to record an event, and what the HTTP client receives.
+- [Error handling]({{ url('/docs/errors.md') }}): How Sajya turns exceptions into `error` responses and how to define a code with `RpcException`.
 
 ## Build and test an API
 
-- [Validation and data]({{ url('/docs/requests.md') }}): Read and validate request parameters with Laravel.
-- [Model binding]({{ url('/docs/binding.md') }}): Bind parameters to PHP method arguments and Eloquent models.
-- [Authentication]({{ url('/docs/authentication.md') }}): Protect an RPC route with Laravel middleware.
-- [Testing]({{ url('/docs/testing.md') }}): Use `MakesRpcRequests` and assert JSON-RPC results and errors.
+- [Validation and data]({{ url('/docs/requests.md') }}): Read inputs in a procedure and validate them with Laravel’s `Request` or a form request.
+- [Model binding]({{ url('/docs/binding.md') }}): See how keys in `params` map to typed arguments, and how to resolve an Eloquent model.
+- [Authentication]({{ url('/docs/authentication.md') }}): Protect an RPC route with Sanctum, HTTP Basic, or token authentication.
+- [Testing]({{ url('/docs/testing.md') }}): Call a registered endpoint with `MakesRpcRequests` and check `result`, `error.code`, and the echoed `id`.
 
 ## Optional
 
-- [Upgrade guide]({{ url('/docs/upgrade.md') }}): Migrate procedure classes from Sajya 7.x to 8.0.
-- [HTTP JSON-RPC client]({{ url('/docs/client.md') }}): Call a JSON-RPC endpoint from PHP.
-- [Documentation generator]({{ url('/docs/api-docs-generator.md') }}): Describe your RPC methods and generate API documentation.
-- [Server source code and releases](https://github.com/sajya/server): Check implementation details and release history.
+- [Upgrade guide]({{ url('/docs/upgrade.md') }}): Replace the old procedure base class with `#[Procedure]` and update feature tests for 8.1.
+- [HTTP JSON-RPC client]({{ url('/docs/client.md') }}): Make calls, batches, and notifications from PHP with `sajya/client`.
+- [Documentation generator]({{ url('/docs/api-docs-generator.md') }}): Generate API documentation from `#[RpcMethod]` attributes.
+- [Server source code](https://github.com/sajya/server): Look up the implementation and release tags for `sajya/server`.
